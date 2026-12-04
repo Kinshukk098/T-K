@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanya & Kinshuk</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff3f6; --bg2:#ffe3ec; --card:#ffffff; --ink:#4a2340; --soft:#8a5f7e;
+  --rose:#e8558a; --lav:#d9c8f5; --line:#f6c9d9;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#2a1426; --bg2:#3a1b34; --card:#43223b; --ink:#ffe9f1; --soft:#d9aac3;
+    --rose:#ff7aa8; --lav:#8c6fc0; --line:#6a3659; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2a1426; --bg2:#3a1b34; --card:#43223b; --ink:#ffe9f1; --soft:#d9aac3;
+  --rose:#ff7aa8; --lav:#8c6fc0; --line:#6a3659; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);
+  font-family:'Quicksand',system-ui,sans-serif;line-height:1.6;overflow-x:hidden;min-height:100vh}
+h1,h2,.hand{font-family:'Caveat','Segoe Script',cursive;font-weight:700}
+section{max-width:720px;margin:0 auto;padding:56px 22px}
+h2{font-size:2.4rem;margin:0 0 6px;text-align:center;color:var(--rose)}
+.sub{text-align:center;color:var(--soft);margin:0 0 28px}
+
+/* floating hearts */
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.h{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1}
+
+/* hero */
+.hero{text-align:center;padding-top:72px}
+.hero .hand.small{font-size:1.6rem;color:var(--soft);margin:0}
+h1{font-size:clamp(3.4rem,15vw,6rem);margin:4px 0 0;line-height:1;color:var(--rose);
+  animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.amp{display:inline-block;animation:beat 1.4s ease-in-out infinite;color:var(--ink)}
+@keyframes beat{50%{transform:scale(1.25)}}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:30px auto 0;max-width:460px}
+.counter div{background:var(--card);border:2px dashed var(--line);border-radius:22px;padding:14px 4px}
+.counter b{display:block;font-size:1.9rem;color:var(--rose)}
+.counter span{font-size:.85rem;color:var(--soft)}
+.days{margin-top:18px;font-size:1.1rem}
+.days b{color:var(--rose);font-size:1.4rem}
+
+/* timeline */
+.tl{position:relative;margin-left:14px;padding-left:28px;border-left:3px dotted var(--rose)}
+.ev{position:relative;background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:22px;border:2px solid var(--line)}
+.ev::before{content:"♥";position:absolute;left:-44px;top:14px;background:var(--bg);color:var(--rose);width:28px;text-align:center;font-size:1.2rem}
+.ev .date{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--rose);font-weight:700}
+.ev p{margin:2px 0 0;color:var(--soft)}
+
+/* flip cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.flip{perspective:800px;height:150px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit}
+.flip:focus-visible,button.big:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:20px}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px}
+.f{background:var(--card);border:2px solid var(--line);font-family:'Caveat',cursive;font-size:1.6rem;color:var(--rose)}
+.b{background:var(--rose);color:#fff;transform:rotateY(180deg);font-weight:500;font-size:.98rem}
+
+/* reasons */
+.reason{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:26px 20px;text-align:center;min-height:120px;
+  display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+button.big{display:block;margin:18px auto 0;background:var(--rose);color:#fff;border:0;border-radius:999px;
+  padding:13px 28px;font:700 1rem 'Quicksand',sans-serif;cursor:pointer;transition:transform .15s}
+button.big:active{transform:scale(.94)}
+
+.final{text-align:center}
+.letter{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:26px 22px;font-size:1.05rem}
+.letter .hand{font-size:1.9rem;color:var(--rose)}
+footer{text-align:center;color:var(--soft);padding:10px 0 50px;font-family:'Caveat',cursive;font-size:1.4rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<main>
+<section class="hero">
+  <p class="hand small">a little corner of the internet, just for</p>
+  <h1>Tanya <span class="amp">♥</span> Kinshuk</h1>
+  <div class="counter" aria-label="Time together">
+    <div><b id="d">0</b><span>days</span></div>
+    <div><b id="h">0</b><span>hours</span></div>
+    <div><b id="m">0</b><span>minutes</span></div>
+    <div><b id="s">0</b><span>seconds</span></div>
+  </div>
+  <p class="days">of being <b>together</b> since 24 May 2025 🌸</p>
+  <p class="sub" style="margin-top:6px">and it's only getting sweeter.</p>
+</section>
+
+<section>
+  <h2>Our little story</h2>
+  <p class="sub">from an accidental hello to forever</p>
+  <div class="tl">
+    <div class="ev"><div class="date">10 May 2025</div><p>We met online by accident. The best accident ever. One "hi" and everything changed ✨</p></div>
+    <div class="ev"><div class="date">24 May 2025</div><p>You and me became <i>us</i>. Our relationship officially began 💖</p></div>
+    <div class="ev"><div class="date">4 Dec 2026</div><p id="today">Today, still choosing you. Every single day.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Tap to open</h2>
+  <p class="sub">tiny notes, made for you</p>
+  <div class="grid">
+    <button class="flip"><div class="in"><div class="f">Open when you're sad 🌧️</div><div class="b">You are loved more than you know. Call me, and I'll make it better. Always.</div></div></button>
+    <button class="flip"><div class="in"><div class="f">Open when you miss me 🥺</div><div class="b">Look at the moon. I'm looking at it too, and thinking of you.</div></div></button>
+    <button class="flip"><div class="in"><div class="f">Open when you smile 😊</div><div class="b">Keep smiling, Tanya. It's my favourite thing in the whole world.</div></div></button>
+  </div>
+</section>
+
+<section>
+  <h2>Why I love you</h2>
+  <p class="sub">press the button for a reason</p>
+  <div class="reason" id="reason" aria-live="polite">Tap below, Tanya 💌</div>
+  <button class="big" id="next">Show me another ♥</button>
+</section>
+
+<section class="final">
+  <h2>One more thing…</h2>
+  <div class="letter">
+    <div class="hand">Dear Tanya,</div>
+    <p>Out of everyone on the internet, we found each other by accident. I still can't believe how lucky I am. Thank you for being my person, my peace and my favourite notification.</p>
+    <p>I love you today, tomorrow and always.</p>
+    <div class="hand">Yours forever, Kinshuk 🤍</div>
+  </div>
+</section>
+<footer>made with love, for Tanya ♥</footer>
+</main>
+
+<script>
+// Counter since 24 May 2025
+const start=new Date(2025,4,24,0,0,0);
+const el=id=>document.getElementById(id);
+function tick(){
+  let diff=Math.max(0,Date.now()-start.getTime())/1000|0;
+  const days=Math.floor(diff/86400);
+  el('d').textContent=days;
+  el('h').textContent=Math.floor(diff%86400/3600);
+  el('m').textContent=Math.floor(diff%3600/60);
+  el('s').textContent=diff%60;
+}
+tick();setInterval(tick,1000);
+
+// Flip cards
+document.querySelectorAll('.flip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
+
+// Reasons (edit these!)
+const reasons=[
+  "Your smile makes my whole day brighter ☀️",
+  "You make even boring days feel special 🌈",
+  "You're the cutest person I know 🐰",
+  "Talking to you feels like home 🏡",
+  "You laugh at my silly jokes 😄",
+  "You're beautiful inside and out 🌸",
+  "You make me want to be a better person 💫",
+  "Because it's you. Just you. 💖"
+];
+let i=-1;
+el('next').addEventListener('click',()=>{
+  i=(i+1)%reasons.length;
+  el('reason').textContent=reasons[i];
+  burst();
+});
+
+// Floating hearts
+const box=el('hearts');
+function heart(){
+  const h=document.createElement('div');h.className='h';
+  h.textContent=['💗','💕','🌸','💖','✨'][Math.random()*5|0];
+  h.style.left=Math.random()*100+'%';
+  h.style.fontSize=(14+Math.random()*20)+'px';
+  h.style.animationDuration=(7+Math.random()*7)+'s';
+  box.appendChild(h);setTimeout(()=>h.remove(),15000);
+}
+function burst(){for(let k=0;k<10;k++)setTimeout(heart,k*60)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(heart,1400);burst();}
+</script>
+</body>
+</html>
